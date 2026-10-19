@@ -3,63 +3,74 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>카카오톡 특정방 다이렉트 인텐트 전송</title>
+    <title>카카오톡 연결 중...</title>
     <style>
         body {
-            font-family: -apple-system, sans-serif;
+            font-family: -apple-system, BlinkMacSystemFont, sans-serif;
             display: flex;
+            flex-direction: column;
             justify-content: center;
             align-items: center;
             height: 100vh;
             margin: 0;
-            background-color: #f5f5f5;
+            background-color: #f9f9f9;
+            color: #333;
         }
-        .intent-btn {
-            background-color: #FEE500;
-            color: #191919;
-            border: none;
-            padding: 16px 32px;
-            font-size: 16px;
-            font-weight: bold;
-            border-radius: 12px;
-            cursor: pointer;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        /* 사용자가 접속했을 때 심심하지 않게 보여줄 로딩 애니메이션 */
+        .loader {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #FEE500;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin-bottom: 20px;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
         }
     </style>
 </head>
 <body>
 
-    <!-- 버튼 클릭 시 다이렉트 인텐트 실행 -->
-    <button class="intent-btn" onclick="sendDirectIntent()">특정 카톡방으로 바로 메시지 보내기</button>
+    <div class="loader"></div>
+    <p id="status-text">잠시 후 지정된 카카오톡 채팅방으로 이동합니다...</p>
 
     <script>
-    function sendDirectIntent() {
-        // 1. 보낼 메시지 내용 입력 및 URL 인코딩
-        const textMessage = encodeURIComponent("형식에 맞춰 전송될 개발자 지정 메시지입니다.");
+    // 윈도우(페이지) 로드가 완료되자마자 자동으로 함수를 실행합니다.
+    window.onload = function() {
+        // [설정] 1. 카톡방 전송창에 자동으로 채워질 메시지 내용
+        const rawMessage = "안녕하세요! 사이트 접속 후 자동으로 연결된 메시지입니다.";
+        const textMessage = encodeURIComponent(rawMessage);
         
-        // 2. 타겟 채팅방의 고유 Shortcut ID 입력
+        // [설정] 2. 타겟 채팅방의 고유 Shortcut ID 입력
         const targetShortcutId = "481193205312147"; 
 
-        // 3. 브라우저에서 실행 가능한 안드로이드 인텐트 URI 문자열 생성
-        // 주의: 공백이나 줄바꿈 없이 하나의 문자열로 이어 붙여야 합니다.
+        // 3. 실행할 다이렉트 인텐트 URI 주소 조립
         const intentUri = `intent://force#Intent;` +
                           `action=android.intent.action.SEND;` +
-                          `type=text/x-kakaolink;` + // 카카오톡 공유 스트림 타입 (또는 text/x-kakaotalk)
+                          `type=text/x-kakaolink;` +
                           `package=com.kakao.talk;` +
                           `component=com.kakao.talk/com.kakao.talk.activity.RecentExcludeIntentFilterActivity;` +
                           `S.android.intent.extra.TEXT=${textMessage};` +
                           `S.android.intent.extra.shortcut.ID=${targetShortcutId};` +
                           `end`;
 
-        // 4. 안드로이드 모바일 환경인지 확인 후 실행
+        // 4. 모바일 OS 환경 체크
         const userAgent = navigator.userAgent.toLowerCase();
-        if (userAgent.indexOf('android') > -1) {
-            window.location.href = intentUri;
-        } else {
-            alert("이 방식은 안드로이드 기기의 카카오톡 앱에서만 지원되는 다이렉트 인텐트 방식입니다.");
-        }
-    }
-    </script>
+        const isAndroid = userAgent.indexOf('android') > -1;
 
+        if (isAndroid) {
+            // 안드로이드라면 페이지 접속 0.1초 후에 인텐트 주소로 강제 리다이렉트 처리
+            setTimeout(function() {
+                window.location.href = intentUri;
+            }, 100);
+        } else {
+            // PC나 아이폰 유저가 접속했을 때 안내 문구 전환
+            document.getElementById('status-text').innerText = "이 기능은 안드로이드 기기의 카카오톡 앱 환경만 지원합니다.";
+        }
+    };
+    </script>
 </body>
 </html>
