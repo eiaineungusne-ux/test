@@ -1,76 +1,11 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ko">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>카카오톡 연결 중...</title>
-    <style>
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, sans-serif;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            height: 100vh;
-            margin: 0;
-            background-color: #f9f9f9;
-            color: #333;
-        }
-        /* 사용자가 접속했을 때 심심하지 않게 보여줄 로딩 애니메이션 */
-        .loader {
-            border: 4px solid #f3f3f3;
-            border-top: 4px solid #FEE500;
-            border-radius: 50%;
-            width: 40px;
-            height: 40px;
-            animation: spin 1s linear infinite;
-            margin-bottom: 20px;
-        }
-        @keyframes spin {
-            0% { transform: rotate(0deg); }
-            100% { transform: rotate(360deg); }
-        }
-    </style>
-</head>
-<body>
-
-    <div class="loader"></div>
-    <p id="status-text">잠시 후 지정된 카카오톡 채팅방으로 이동합니다...</p>
-
-    <script>
-    // 윈도우(페이지) 로드가 완료되자마자 자동으로 함수를 실행합니다.
-    window.onload = function() {
-        // [설정] 1. 카톡방 전송창에 자동으로 채워질 메시지 내용
-        const rawMessage = "안녕하세요! 사이트 접속 후 자동으로 연결된 메시지입니다.";
-        const textMessage = encodeURIComponent(rawMessage);
-        
-        // [설정] 2. 타겟 채팅방의 고유 Shortcut ID 입력
-        const targetShortcutId = "18494961828449359"; 
-
-        // 3. 실행할 다이렉트 인텐트 URI 주소 조립
-        const intentUri = `intent://force#Intent;` +
-                          `action=android.intent.action.SEND;` +
-                          `type=text/x-kakaolink;` +
-                          `package=com.kakao.talk;` +
-                          `component=com.kakao.talk/com.kakao.talk.activity.RecentExcludeIntentFilterActivity;` +
-                          `S.android.intent.extra.TEXT=${textMessage};` +
-                          `S.android.intent.extra.shortcut.ID=${targetShortcutId};` +
-                          `end`;
-
-        // 4. 모바일 OS 환경 체크
-        const userAgent = navigator.userAgent.toLowerCase();
-        const isAndroid = userAgent.indexOf('android') > -1;
-
-        if (isAndroid) {
-            // 안드로이드라면 페이지 접속 0.1초 후에 인텐트 주소로 강제 리다이렉트 처리
-            setTimeout(function() {
-                window.location.href = intentUri;
-            }, 100);
-        } else {
-            // PC나 아이폰 유저가 접속했을 때 안내 문구 전환
-            document.getElementById('status-text').innerText = "이 기능은 안드로이드 기기의 카카오톡 앱 환경만 지원합니다.";
-        }
-    };
-    </script>
-</body>
-</html>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ELEMENT / Open Chat Console</title>
+<style>
+:root{--bg:#10080c;--panel:#1b1017;--line:#432431;--text:#fff7f9;--muted:#ad929d;--red:#f0445d;--pink:#ff8790;--good:#7de0af}*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(circle at 80% 0,#76203955,transparent 34rem),var(--bg);color:var(--text);font:14px/1.5 Inter,system-ui,sans-serif}.wrap{max-width:1100px;margin:auto;padding:28px 22px 48px}.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:60px}.brand{display:flex;gap:12px;align-items:center;color:inherit;text-decoration:none}.mark{display:grid;place-items:center;width:40px;height:40px;border:1px solid #ff879077;border-radius:12px;color:var(--pink);font-weight:900}.brand b{letter-spacing:.18em}.brand small{display:block;color:var(--muted);font-size:10px}.live{font-size:11px}.live:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--good);margin-right:7px}.hero{display:flex;justify-content:space-between;gap:30px;align-items:end;margin-bottom:34px}.eyebrow{color:var(--pink);font-weight:800;letter-spacing:.2em;font-size:10px}.hero h1{font-size:clamp(37px,6vw,68px);line-height:.98;letter-spacing:-.07em;margin:0}.hero em{color:var(--pink);font-style:normal}.hero p:last-child{max-width:335px;color:var(--muted);font-size:13px}.grid{display:grid;grid-template-columns:1.1fr .9fr;gap:18px}.card{background:linear-gradient(145deg,#281722ee,#180d14ee);border:1px solid var(--line);border-radius:22px;padding:23px}.head{display:flex;justify-content:space-between;margin-bottom:22px}.head h2{font-size:16px;margin:0}.head p,.note{font-size:11px;color:var(--muted);margin:3px 0 0}.step{font-size:9px;color:var(--pink);border:1px solid #733344;padding:5px 7px;border-radius:7px;letter-spacing:.1em}.safe{padding:11px;border:1px solid #7de0af2e;border-radius:11px;color:#bdebd1;background:#7de0af0c;font-size:11px;margin-bottom:20px}.field{margin-bottom:18px}.label{display:flex;justify-content:space-between;margin-bottom:8px;font-size:12px;font-weight:700}.counter{color:var(--muted);font-size:10px;font-weight:400}select,input,textarea{width:100%;border:1px solid #542c3c;border-radius:11px;background:#120a0f;color:var(--text);outline:0}select,input{height:45px;padding:0 12px}textarea{min-height:125px;padding:12px;resize:vertical;line-height:1.6}.row{display:grid;grid-template-columns:1fr auto;gap:9px}.btn{border:1px solid #633143;border-radius:10px;background:transparent;color:#f0d9df;padding:0 14px;min-height:45px;cursor:pointer}.primary{border:0;background:linear-gradient(135deg,#ef3e59,#a41739);color:#fff;font-weight:800}.full{width:100%;height:47px}.hidden{display:none}.status{min-height:19px;color:var(--muted);font-size:11px;margin-top:11px}.good{color:var(--good)}.error{color:#ff929c}.preview{min-height:245px;border:1px solid #482533;border-radius:15px;padding:17px;background:#130a0f;display:flex;flex-direction:column;justify-content:space-between}.avatar{display:inline-grid;place-items:center;width:25px;height:25px;border-radius:8px;background:#76283b;margin-right:8px;font-size:10px;font-weight:800}.preview-body{padding:20px 4px;white-space:pre-wrap;overflow-wrap:anywhere}.foot{display:flex;justify-content:space-between;color:var(--muted);font-size:10px}.actions,.generated{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:14px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:16px}.stat{background:#160c12;border:1px solid #33202a;border-radius:13px;padding:12px}.stat b{font-size:20px;display:block}.stat small{font-size:9px;color:var(--muted)}.gen{border-top:1px solid var(--line);margin-top:19px;padding-top:19px}.gen-title{display:flex;justify-content:space-between;font-size:12px;font-weight:800}.generated input{height:40px;font-size:10px}.generated .btn{min-height:40px}.log{margin-top:17px;font-size:10px;color:#d8c1c8}.item{background:#150b11;padding:9px;border-radius:9px;margin-top:7px}.item i{display:inline-block;width:6px;height:6px;background:var(--good);border-radius:50%;margin-right:7px}.item time{float:right;color:#806b74}.footer{display:flex;justify-content:space-between;color:#79636c;font-size:10px;margin-top:27px}@media(max-width:800px){.hero{display:block}.hero p:last-child{margin-top:18px}.grid{grid-template-columns:1fr}}@media(max-width:450px){.wrap{padding:20px 14px}.actions{grid-template-columns:1fr}.footer{display:block;line-height:2}}
+</style></head>
+<body><main class="wrap"><header class="top"><a class="brand" href="#"><span class="mark">EL</span><span><b>ELEMENT</b><small>OPEN CHAT CONSOLE</small></span></a><span class="live">LOCAL SESSION / READY</span></header><section class="hero"><div><p class="eyebrow">PRIVATE WORKSPACE · V1.0</p><h1>Send with intent.<br><em>Stay in control.</em></h1></div><p>메시지를 검토하고 선택한 오픈채팅방에서 직접 전송하세요. 자동 발송은 지원하지 않습니다.</p></section><section class="grid"><article class="card"><div class="head"><div><h2>Message setup</h2><p>전송 대상을 확인하고 메시지를 준비하세요.</p></div><span class="step">01 / COMPOSE</span></div><div class="safe">✓ 안전 모드: 자동 반복 전송과 강제 앱 실행은 지원하지 않습니다.</div><div class="field"><div class="label"><label for="room">Open Chat room</label><span class="counter">선택된 방</span></div><div class="row"><select id="room"><option value="https://open.kakao.com/o/example">EL / Element Lounge</option><option value="https://open.kakao.com/o/example2">Design Study · Seoul</option><option value="custom">직접 입력한 방</option></select><button class="btn" id="edit" type="button">편집</button></div><input id="custom" class="hidden" type="url" placeholder="https://open.kakao.com/o/..."></div><div class="field"><div class="label"><label for="message">Message</label><span class="counter"><span id="len">0</span> / 500</span></div><textarea id="message" maxlength="500" placeholder="보낼 메시지를 입력하세요."></textarea></div><div class="field"><div class="label"><label for="count">Planned count</label><span class="counter">수동 전송 · 최대 5회</span></div><input id="count" type="number" min="1" max="5" value="1"><p class="note">반복 전송은 매번 사용자가 직접 확인하고 실행해야 합니다.</p></div><button class="btn primary full" id="prepare" type="button">메시지 준비하기 ↗</button><div class="status" id="status" role="status"></div><div class="gen"><div class="gen-title"><span>Shareable setup link</span><span class="step">03 / GENERATE</span></div><p class="note">설정을 랜덤 경로 링크로 만듭니다. 링크가 열려도 자동 발송되지 않습니다.</p><button class="btn" id="generate" type="button" style="margin-top:11px">랜덤 링크 생성</button><div class="generated hidden" id="generated"><input id="link" readonly aria-label="생성된 링크"><button class="btn" id="copyLink" type="button">복사</button></div></div></article><aside class="card"><div class="head"><div><h2>Live preview</h2><p>카카오톡에 보일 내용을 확인합니다.</p></div><span class="step">02 / REVIEW</span></div><div class="preview"><div><span class="avatar" id="avatar">EL</span><span id="roomName">EL / Element Lounge</span></div><div class="preview-body" id="preview">메시지를 입력하면 미리보기가 표시됩니다.</div><div class="foot"><span id="previewLen">0자</span><span>수동 확인 필요</span></div></div><div class="actions"><button class="btn" id="copy" type="button">내용 복사</button><button class="btn primary" id="open" type="button">방 열기 ↗</button></div><div class="stats"><div class="stat"><b id="prepared">0</b><small>PREPARED</small></div><div class="stat"><b id="left">1</b><small>PLANNED LEFT</small></div><div class="stat"><b>12s</b><small>MIN INTERVAL</small></div></div><div class="log" id="log"><div class="item"><i></i>세션이 시작되었습니다.<time>방금</time></div></div></aside></section><footer class="footer"><span>ELEMENT / LOCAL-FIRST MESSAGE WORKSPACE</span><a href="https://test.harindev.xyz" target="_blank" rel="noopener">test.harindev.xyz ↗</a></footer></main>
+<script>
+(()=>{const $=id=>document.getElementById(id),room=$('room'),custom=$('custom'),message=$('message'),count=$('count'),state={prepared:0,last:0},origin='https://test.harindev.xyz';const label=()=>room.value==='custom'?(custom.value||'직접 입력한 방'):(room.selectedOptions[0]?.text||'선택한 방'),url=()=>room.value==='custom'?custom.value:room.value;const status=(t,c='')=>{$('status').textContent=t;$('status').className='status '+c};const log=t=>{$('log').insertAdjacentHTML('afterbegin','<div class="item"><i></i>'+t+'<time>방금</time></div>')};const update=()=>{const t=message.value,remain=Math.max(0,Number(count.value||1)-state.prepared),cool=Date.now()-state.last<12000;$('len').textContent=t.length;$('previewLen').textContent=t.length+'자';$('preview').textContent=t||'메시지를 입력하면 미리보기가 표시됩니다.';$('roomName').textContent=label();$('avatar').textContent=label().slice(0,2).toUpperCase();$('prepared').textContent=state.prepared;$('left').textContent=remain;$('prepare').disabled=remain===0||cool};const valid=()=>{if(!message.value.trim()){status('메시지를 입력해 주세요.','error');return false}if(room.value==='custom'&&!/^https:\/\/open\.kakao\.com\//.test(custom.value)){status('유효한 방 링크를 입력해 주세요.','error');return false}if(Number(count.value)<1||Number(count.value)>5){status('계획 횟수는 1~5회로 입력해 주세요.','error');return false}if(state.prepared>=Number(count.value)||Date.now()-state.last<12000){status('안전 간격 또는 계획 횟수를 확인해 주세요.','error');return false}return true};const clip=t=>navigator.clipboard?.writeText(t).catch(()=>{});room.onchange=()=>{custom.classList.toggle('hidden',room.value!=='custom');update()};custom.oninput=update;message.oninput=update;count.oninput=update;$('edit').onclick=()=>{room.value='custom';custom.classList.remove('hidden');custom.focus();update()};$('copy').onclick=()=>{if(message.value.trim()){clip(message.value);status('메시지를 복사했습니다.','good');log('메시지 내용을 복사했습니다.')}};$('open').onclick=()=>{if(room.value==='custom'&&!/^https:\/\/open\.kakao\.com\//.test(custom.value)){status('유효한 방 링크를 입력해 주세요.','error');return}window.open(url(),'_blank','noopener');log('선택한 방을 열었습니다.')};$('prepare').onclick=()=>{if(!valid())return;clip(message.value);state.prepared++;state.last=Date.now();update();status('복사 완료. 카카오톡에서 확인 후 직접 전송하세요.','good');log('수동 전송 '+state.prepared+'회차를 준비했습니다.');window.open(url(),'_blank','noopener');setTimeout(update,12000)};$('generate').onclick=()=>{if(!message.value.trim()){status('메시지를 입력해 주세요.','error');return}const token=(crypto.randomUUID?crypto.randomUUID().replaceAll('-','').slice(0,10):Math.random().toString(36).slice(2,12)),cfg={room:url(),count:Math.min(5,Math.max(1,Number(count.value)||1)),message:message.value.trim()},enc=btoa(unescape(encodeURIComponent(JSON.stringify(cfg)))).replaceAll('+','-').replaceAll('/','_').replaceAll('=',''),link=origin+'/'+token+'#config='+enc;$('link').value=link;$('generated').classList.remove('hidden');clip(link);status('랜덤 설정 링크를 만들었습니다.','good');log('설정 링크 /'+token+'을 생성했습니다.')};$('copyLink').onclick=()=>{clip($('link').value);status('설정 링크를 복사했습니다.','good')};try{const e=new URLSearchParams(location.hash.slice(1)).get('config');if(e){const c=JSON.parse(decodeURIComponent(escape(atob(e.replaceAll('-','+').replaceAll('_','/')+'='.repeat((4-e.length%4)%4))))),o=[...room.options].find(x=>x.value===c.room);if(o)room.value=c.room;else{room.value='custom';custom.classList.remove('hidden');custom.value=c.room||''}message.value=String(c.message||'').slice(0,500);count.value=Math.min(5,Math.max(1,Number(c.count)||1));status('공유 설정을 불러왔습니다.','good')}}catch(e){}update()})();
+</script></body></html>
